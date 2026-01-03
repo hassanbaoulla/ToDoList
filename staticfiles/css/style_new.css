@@ -1,0 +1,352 @@
+
+/* Styles globaux et réinitialisation */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #6c63ff;
+  --secondary-color: #4cd3c2;
+  --text-color: #333;
+  --light-text: #777;
+  --bg-gradient: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+  --container-bg: rgba(255, 255, 255, 0.95);
+  --border-radius: 25px;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s ease;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+/* Conteneur principal */
+.container {
+  background: var(--container-bg);
+  width: 100%;
+  max-width: 550px;
+  margin-top: 40px;
+  padding: 35px 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Titres */
+h2 {
+  text-align: center;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+h3 {
+  color: var(--text-color);
+  font-size: 26px;
+  margin-bottom: 25px;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* Formulaires */
+form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+/* Champs de saisie */
+input[type="text"], select, textarea {
+  padding: 12px 15px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: var(--transition);
+  width: 100%;
+  background-color: #fafafa;
+}
+
+input[type="text"]:focus, select:focus, textarea:focus {
+  border-color: var(--primary-color);
+  background: #fff;
+  box-shadow: 0 0 8px rgba(108, 99, 255, 0.3);
+  outline: none;
+}
+
+/* Labels */
+label {
+  font-weight: 500;
+  color: var(--text-color);
+  margin-bottom: 5px;
+  display: inline-block;
+}
+
+/* Checkbox styling */
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  font-weight: 500;
+  color: #444;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #6c63ff;
+  cursor: pointer;
+  transform: scale(1.1);
+}
+
+/* Boutons */
+button {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(108, 99, 255, 0.5);
+}
+
+/* Lignes de séparation */
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  margin: 25px 0;
+}
+
+/* Tâches */
+.task {
+  background: #fdfdfd;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: var(--transition);
+  border-left: 6px solid var(--primary-color);
+}
+
+.task:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.task.completed {
+  opacity: 0.7;
+  border-left: 6px solid var(--secondary-color);
+  background: #f1fff8;
+}
+
+.task span {
+  flex: 1;
+  font-size: 16px;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.task strike {
+  color: #888;
+}
+
+/* Actions sur les tâches */
+.actions a {
+  text-decoration: none;
+  margin-left: 10px;
+  font-size: 20px;
+  transition: var(--transition);
+}
+
+.actions a:first-child {
+  color: #4caf50;
+}
+
+.actions a:first-child:hover {
+  color: #2e7d32;
+  transform: scale(1.1);
+}
+
+.actions a:last-child {
+  color: #f44336;
+}
+
+.actions a:last-child:hover {
+  color: #c62828;
+  transform: scale(1.1);
+}
+
+/* Message vide */
+.empty {
+  text-align: center;
+  color: var(--light-text);
+  font-style: italic;
+  font-size: 15px;
+  margin-top: 15px;
+}
+
+/* Liens */
+a {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: #4a3fd9;
+  text-decoration: underline;
+}
+
+/* Texte en surbrillance */
+.highlight {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* Responsive design */
+@media (max-width: 992px) {
+  :root {
+    --border-radius: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --border-radius: 18px;
+  }
+
+  .container {
+    padding: 25px 20px;
+    margin-top: 20px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+
+  .task {
+    padding: 12px 14px;
+  }
+
+  .task span {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  :root {
+    --border-radius: 15px;
+  }
+
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 20px 15px;
+    margin-top: 10px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  .task {
+    padding: 10px 12px;
+  }
+
+  .task span {
+    font-size: 14px;
+  }
+
+  .actions a {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  :root {
+    --border-radius: 12px;
+  }
+
+  .container {
+    padding: 15px 12px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .task {
+    padding: 8px 10px;
+  }
+
+  .task span {
+    font-size: 13px;
+  }
+
+  .actions a {
+    font-size: 16px;
+  }
+}

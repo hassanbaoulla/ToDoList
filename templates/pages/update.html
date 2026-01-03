@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container">
+    <h3>✏️ Update Your Task</h3>
+    <form method="POST">
+      {% csrf_token %}
+      
+      <label for="id_title">Task Title</label>
+      {{ form.title }}
+
+      <div class="checkbox-field">
+        {{ form.completed }} <label for="id_completed">Mark as Completed</label>
+      </div>
+
+      <button type="submit">💾 Save Changes</button>
+    </form>
+    <a href="/">← Back to Task List</a>
+  </div>
+{% endblock %}
