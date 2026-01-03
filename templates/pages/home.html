@@ -5,9 +5,9 @@
  <div class="container">
     <h2> My To-Do List</h2>
 
-    <form method="POST" action="/">
+    <form method="POST" action="{% url 'addtask' %}">
       {% csrf_token %}
-      {{ form.title }}
+      <input type="text" name="title" placeholder="Add a new task..." required>
       <button type="submit">Add</button>
     </form>
 
@@ -24,8 +24,8 @@
             {% endif %}
           </span>
           <div class="actions">
-            <a href="{% url 'updatetask' task.id %}">✏️</a>
-            <a href="{% url 'deletetask' task.id %}">🗑️</a>
+            <a href="{% url 'updatetask' task.pk %}">✏️</a>
+            <a href="{% url 'deletetask' task.pk %}">🗑️</a>
           </div>
         </div>
       {% endfor %}
